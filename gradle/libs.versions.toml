@@ -1,5 +1,5 @@
 [versions]
-agp = "8.13.0"
+agp = "8.12.1"
 kotlin = "2.0.21"
 coreKtx = "1.10.1"
 junit = "4.13.2"
@@ -12,6 +12,11 @@ lifecycleLivedataKtx = "2.6.1"
 lifecycleViewmodelKtx = "2.6.1"
 navigationFragmentKtx = "2.6.0"
 navigationUiKtx = "2.6.0"
+
+# ▼▼▼ [필수 추가] 구글 서비스 및 파이어베이스 버전 ▼▼▼
+googleServices = "4.4.1"
+firebaseFirestore = "24.10.0"
+# (BOM을 쓴다면 firebaseBom = "32.7.0" 추가 가능)
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -26,7 +31,12 @@ androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifec
 androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigationFragmentKtx" }
 androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigationUiKtx" }
 
+# ▼▼▼ [필수 추가] 파이어베이스 라이브러리 ▼▼▼
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore-ktx", version.ref = "firebaseFirestore" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 
+# ▼▼▼ [필수 추가] 구글 서비스 플러그인 정의 ▼▼▼
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

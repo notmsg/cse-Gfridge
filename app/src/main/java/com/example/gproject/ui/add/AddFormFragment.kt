@@ -10,7 +10,9 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.gproject.databinding.FragmentAddFormBinding
 import java.util.Calendar
-
+import com.example.gproject.ui.add.AddViewModel
+import java.util.Date
+import com.example.gproject.data.RecipeRepository // [필수 Import] 리포지토리
 class AddFormFragment : Fragment() {
 
     private var _binding: FragmentAddFormBinding? = null
@@ -20,7 +22,7 @@ class AddFormFragment : Fragment() {
     private val formBinding get() = binding.dialogAddIngredient
 
     private val addViewModel: AddViewModel by viewModels()
-
+    private var selectedExpirationDate: Date? = null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentAddFormBinding.inflate(inflater, container, false)
         return binding.root
@@ -31,16 +33,20 @@ class AddFormFragment : Fragment() {
 
         setupDatePicker()
 
-        // buttonSave는 FragmentAddFormBinding에 직접 있으므로 그대로 사용합니다.
+
+
         binding.buttonSave.setOnClickListener {
             if (validateInput()) {
-                // 값을 가져올 때는 formBinding을 통해 접근합니다.
                 val name = formBinding.editTextName.text.toString()
-                val category = formBinding.editTextCategory.text.toString()
-                val quantity = formBinding.editTextQuantity.text.toString().toInt()
-                val expirationDate = formBinding.editTextExpirationDate.text.toString()
 
-                addViewModel.addIngredient(name, category, quantity, expirationDate)
+                // [핵심 변경] 사용자가 입력한 게 아니라, 리포지토리에서 찾아서 저장
+                // 만약 맵에 없으면 "기타"로 저장
+                val category = RecipeRepository.cachedCategoryMap[name] ?: "기타"
+
+                val quantity = formBinding.editTextQuantity.text.toString().toInt()
+
+                // 뷰모델에 전달 (사용자는 카테고리를 입력 안 했지만, DB에는 "기타"나 "채소"가 들어감)
+                addViewModel.addIngredient(name, category, quantity, selectedExpirationDate)
 
                 findNavController().popBackStack()
             }
@@ -48,14 +54,21 @@ class AddFormFragment : Fragment() {
     }
 
     private fun setupDatePicker() {
-        // DatePicker 설정 시에도 formBinding을 통해 접근합니다.
         formBinding.editTextExpirationDate.setOnClickListener {
             val calendar = Calendar.getInstance()
             DatePickerDialog(
                 requireContext(),
                 { _, year, month, day ->
-                    val date = "$year-${month + 1}-$day"
-                    formBinding.editTextExpirationDate.setText(date)
+                    val selectedCalendar = Calendar.getInstance().apply {
+                        set(Calendar.YEAR, year)
+                        set(Calendar.MONTH, month)
+                        set(Calendar.DAY_OF_MONTH, day)
+                    }
+
+                    selectedExpirationDate = selectedCalendar.time
+
+                    val dateString = "$year-${month + 1}-$day"
+                    formBinding.editTextExpirationDate.setText(dateString)
                     formBinding.textInputLayoutExpirationDate.error = null
                 },
                 calendar.get(Calendar.YEAR),
@@ -66,14 +79,11 @@ class AddFormFragment : Fragment() {
     }
 
     private fun validateInput(): Boolean {
-        // 유효성 검사 시에도 formBinding을 통해 접근합니다.
         val name = formBinding.editTextName.text.toString()
-        val category = formBinding.editTextCategory.text.toString()
         val quantity = formBinding.editTextQuantity.text.toString().toIntOrNull()
         val expirationDate = formBinding.editTextExpirationDate.text.toString()
 
         formBinding.textInputLayoutName.error = null
-        formBinding.textInputLayoutCategory.error = null
         formBinding.textInputLayoutQuantity.error = null
         formBinding.textInputLayoutExpirationDate.error = null
 
@@ -81,10 +91,6 @@ class AddFormFragment : Fragment() {
 
         if (name.isBlank()) {
             formBinding.textInputLayoutName.error = "재료 이름을 입력해주세요."
-            isValid = false
-        }
-        if (category.isBlank()) {
-            formBinding.textInputLayoutCategory.error = "카테고리를 입력해주세요."
             isValid = false
         }
         if (quantity == null || quantity == 0) {

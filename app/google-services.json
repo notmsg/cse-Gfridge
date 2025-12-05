@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "955921296686",
+    "project_id": "cse-fridge",
+    "storage_bucket": "cse-fridge.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:955921296686:android:c7584c7e4a30796ed2debf",
+        "android_client_info": {
+          "package_name": "com.example.gproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDT_umuhpXWddfijfMrFbWNKWwIHS9NiY8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:955921296686:android:d3e9764be48baad5d2debf",
+        "android_client_info": {
+          "package_name": "com.sangho.fridgeapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDT_umuhpXWddfijfMrFbWNKWwIHS9NiY8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

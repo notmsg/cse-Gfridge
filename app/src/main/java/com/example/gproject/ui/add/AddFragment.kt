@@ -19,8 +19,6 @@ private var _binding: FragmentAddBinding? = null
     container: ViewGroup?,
     savedInstanceState: Bundle?
   ): View {
-    val homeViewModel =
-            ViewModelProvider(this).get(AddViewModel::class.java)
 
     _binding = FragmentAddBinding.inflate(inflater, container, false)
 

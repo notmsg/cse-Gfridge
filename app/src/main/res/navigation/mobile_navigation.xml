@@ -20,6 +20,7 @@
             android:id="@+id/directlyAddButton"
             app:destination="@id/dialog_add_ingredient" />
     </fragment>
+
     <fragment
         android:id="@+id/dialog_add_ingredient"
         android:name="com.example.gproject.ui.add.AddFormFragment"
@@ -30,5 +31,27 @@
         android:id="@+id/navigation_recipe"
         android:name="com.example.gproject.ui.recipe.RecipeFragment"
         android:label="@string/title_3"
+        tools:layout="@layout/fragment_recipe">
+        <action
+            android:id="@+id/action_recipeFragment_to_recipeDetailFragment"
+            app:destination="@id/navigation_recipe_detail" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_recipe_detail"
+        android:name="com.example.gproject.ui.recipe.RecipeDetailFragment"
+        android:label="레시피 상세"
+        tools:layout="@layout/fragment_recipe_detail">
+        <argument
+            android:name="recipeId"
+            app:argType="string" />
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/navigation_notification"
+        android:name="com.example.gproject.ui.notification.NotificationFragment"
+        android:label="알림"
         tools:layout="@layout/fragment_notifications" />
+
 </navigation>
