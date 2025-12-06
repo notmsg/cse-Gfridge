@@ -21,4 +21,7 @@ class IngredientViewModel : ViewModel() {
     fun editIngredient(ingredientToEdit : Ingredient){
         inventory.editIngredient(ingredientToEdit)
     }
+    fun upsertIngredient(newIngredient: Ingredient) {
+        inventory.upsertIngredient(newIngredient)
+    }
 }
