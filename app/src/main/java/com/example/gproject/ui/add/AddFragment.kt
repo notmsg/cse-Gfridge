@@ -126,7 +126,7 @@ class AddFragment : Fragment() {
                     Toast.LENGTH_LONG
                 ).show()
 
-                // (선택) 재고 화면으로 바로 이동하고 싶으면:
+
                 // findNavController().navigate(R.id.ingredientFragment)
 
             } catch (e: Exception) {
